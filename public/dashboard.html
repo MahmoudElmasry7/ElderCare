@@ -136,6 +136,7 @@ select { padding:9px 12px; border:1px solid var(--line); border-radius:10px; bac
   </div>
 </div>
 
+<script src="/socket.io/socket.io.js"></script>
 <script>
 "use strict";
 
@@ -160,7 +161,6 @@ let liveFalls = [];
 let range = "today";
 let hideBanner = false;
 let socket = null;
-let reconnectTimer = null;
 let loading = false;
 
 const now = () => Date.now() + serverOffset;
@@ -419,63 +419,56 @@ function setConnectionState(connected) {
   $("live-t").textContent = connected ? "مباشر" : "غير متصل";
 }
 
-function connectWebSocket() {
-  if (socket && (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING)) return;
+function connectSocketIO() {
+  if (socket) return;
 
-  const protocol = location.protocol === "https:" ? "wss:" : "ws:";
-  socket = new WebSocket(`${protocol}//${location.host}`);
+  socket = io({
+    // Same origin as the dashboard; Socket.IO chooses polling and upgrades to WebSocket.
+    reconnection: true,
+    reconnectionDelay: 1000,
+    reconnectionDelayMax: 5000,
+    reconnectionAttempts: Infinity
+  });
 
-  socket.onopen = () => {
+  socket.on("connect", () => {
     setConnectionState(true);
-  };
+  });
 
-  socket.onmessage = event => {
-    let message;
-    try {
-      message = JSON.parse(event.data);
-    } catch (error) {
-      console.error("Invalid WebSocket message:", event.data);
-      return;
-    }
-
-    const data = message?.data || {};
-    if (!elderlyId || String(data.elderlyId) !== String(elderlyId)) return;
-
-    if (message.type === "FALL_DETECTED") {
-      const detectedAt = data.detectedAt || new Date().toISOString();
-      liveFalls.push({
-        status: "ACTIVE",
-        createdAt: detectedAt,
-        detectedAt,
-        fallEvent: { detectedAt },
-        _live: true
-      });
-      hideBanner = false;
-      renderBanner();
-      renderTimeline();
-      renderStats();
-      loadDashboard();
-      return;
-    }
-
-    if (message.type === "ACTIVITY_UPDATED") {
-      loadDashboard();
-    }
-  };
-
-  socket.onerror = error => {
-    console.error("WebSocket error:", error);
-    socket.close();
-  };
-
-  socket.onclose = () => {
+  socket.on("disconnect", reason => {
     setConnectionState(false);
-    socket = null;
-    if (reconnectTimer) clearTimeout(reconnectTimer);
-    reconnectTimer = setTimeout(connectWebSocket, 2000);
-  };
-}
+    if (reason !== "io client disconnect") {
+      console.warn("Socket.IO disconnected:", reason);
+    }
+  });
 
+  socket.on("connect_error", error => {
+    setConnectionState(false);
+    console.error("Socket.IO connection error:", error);
+  });
+
+  socket.on("FALL_DETECTED", data => {
+    if (!elderlyId || String(data?.elderlyId) !== String(elderlyId)) return;
+
+    const detectedAt = data.detectedAt || new Date().toISOString();
+    liveFalls.push({
+      status: "ACTIVE",
+      createdAt: detectedAt,
+      detectedAt,
+      fallEvent: { detectedAt },
+      _live: true
+    });
+    hideBanner = false;
+    renderBanner();
+    renderTimeline();
+    renderStats();
+    loadDashboard();
+  });
+
+  socket.on("ACTIVITY_UPDATED", data => {
+    if (!elderlyId || String(data?.elderlyId) !== String(elderlyId)) return;
+    loadDashboard();
+  });
+}
 function populateElderly(list) {
   const select = $("who");
   select.replaceChildren();
@@ -528,14 +521,15 @@ setInterval(renderStats, 30000);
     $("who").innerHTML = '<option value="">لا يوجد مسنون أو تعذر تحميل القائمة</option>';
     setNotice("تعذر تحميل قائمة المسنين. راجع GET /api/elderly.");
     renderAll();
-    connectWebSocket();
+    connectSocketIO();
     return;
   }
 
   populateElderly(list);
   await loadDashboard();
-  connectWebSocket();
+  connectSocketIO();
 })();
 </script>
 </body>
 </html>
+
