@@ -6,7 +6,7 @@ import incidents from "../models/incident_schema.js";
 import { broadcast } from "./realtime_service.js";
 
 type FallResult =
-  //| { duplicate: true }
+  | { duplicate: true }
   | {
       duplicate: false;
       fallEvent: InstanceType<typeof fallEvents>;
@@ -19,7 +19,7 @@ export const registerFall = async (
   elderlyId: mongoose.Types.ObjectId
 ): Promise<FallResult> => {
   const openIncident = await incidents.exists({ elderly: elderlyId, status: "OPEN" });
-  //if (openIncident) return { duplicate: true };
+  if (openIncident) return { duplicate: true };
 
   const now = new Date();
   const fallEvent = await fallEvents.create({
