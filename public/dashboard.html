@@ -6,82 +6,58 @@
 <title>متابعة الحالة</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#f3f6f4; --card:#fff; --ink:#18241f; --muted:#66756d;
-  --line:#e3eae5; --green:#2f7d62; --soft:#e4f0e9;
-  --red:#c0392b; --redsoft:#fdecea;
-  --c-WALK:#2f7d62; --c-JUMP:#d17b45; --c-IDLE:#9a9a9a;
-  --c-SIT:#7fb89f; --c-STAND:#d9a43b;
-}
-@media (prefers-color-scheme:dark) {
-  :root {
-    --bg:#111815; --card:#1a231f; --ink:#e8efea; --muted:#92a39a;
-    --line:#28342e; --green:#5fbf9a; --soft:#22322b;
-    --red:#e5655a; --redsoft:#3a1f1c;
-  }
-}
-* { box-sizing:border-box }
-body { margin:0; background:var(--bg); color:var(--ink); font-family:"Tajawal","Segoe UI",Tahoma,sans-serif; line-height:1.6 }
-.wrap { max-width:1080px; margin:0 auto; padding:20px 16px 40px }
-.top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px }
-.top h1 { margin:0; font-size:22px }
-.top p { margin:0; color:var(--muted); font-size:14px }
-.ctrl { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
-select { padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font:inherit; min-width:160px }
-.pill { display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:99px; background:var(--card); border:1px solid var(--line); font-size:13px; color:var(--muted) }
-.pill i { width:8px; height:8px; border-radius:50%; background:var(--muted) }
-.pill.on { color:var(--green) }
-.pill.on i { background:var(--green); animation:pulse 1.8s infinite }
-@keyframes pulse { 50% { opacity:.35 } }
-@media (prefers-reduced-motion:reduce) { .pill.on i { animation:none } }
-#fall { display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--redsoft); border:1px solid var(--red); color:var(--red); border-radius:16px; padding:14px 18px; margin-bottom:16px }
-#fall[hidden] { display:none }
-#fall b { display:block; font-size:18px }
-#fall span { font-size:14px }
-#fall button { background:var(--red); color:#fff; border:0; border-radius:10px; padding:8px 14px; font:inherit; cursor:pointer }
-.notice { display:none; margin-bottom:14px; padding:10px 13px; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:13px; background:var(--card) }
-.notice.show { display:block }
-.grid { display:grid; gap:16px; grid-template-columns:1fr }
-@media (min-width:900px) { .grid { grid-template-columns:1.45fr 1fr } }
-.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px }
-.card h2 { margin:0 0 14px; font-size:15px; font-weight:700; color:var(--muted) }
-.hero { display:flex; align-items:center; gap:20px }
-.tile { width:92px; height:92px; border-radius:26px; display:grid; place-items:center; font-size:46px; background:var(--soft); flex:none }
-#h-name { font-size:30px; font-weight:700; line-height:1.2 }
-#h-time { font-size:42px; font-weight:700; color:var(--green); font-variant-numeric:tabular-nums; line-height:1.3 }
-#h-sub { color:var(--muted); font-size:14px }
-.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px }
-.stat { background:var(--bg); border-radius:12px; padding:10px 12px }
-.stat b { display:block; font-size:20px }
-.stat span { font-size:12.5px; color:var(--muted) }
-.tabs { display:inline-flex; background:var(--bg); border-radius:10px; padding:3px; margin-bottom:14px }
-.tabs button { border:0; background:none; color:var(--muted); font:inherit; padding:5px 16px; border-radius:8px; cursor:pointer }
-.tabs button.on { background:var(--card); color:var(--ink); font-weight:700 }
-.bar { display:flex; height:14px; border-radius:99px; overflow:hidden; background:var(--bg); gap:2px }
-.bar div { min-width:0 }
-.legend { list-style:none; margin:14px 0 0; padding:0; display:grid; gap:8px }
-.legend li { display:flex; align-items:center; gap:8px; font-size:14px }
-.legend em { width:10px; height:10px; border-radius:3px; flex:none }
-.legend .v { margin-inline-start:auto; color:var(--muted) }
-.empty { color:var(--muted); font-size:14px; padding:6px 0 }
-.tl { list-style:none; margin:0; padding:0 }
-.tl li { display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--line) }
-.tl li:last-child { border:0 }
-.tl .ic { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:19px; background:var(--soft); flex:none }
-.tl .fall .ic { background:var(--redsoft) }
-.tl .fall b { color:var(--red) }
-.tl small { display:block; color:var(--muted); font-size:13px }
-.tl .t { margin-inline-start:auto; color:var(--muted); font-size:14px; direction:ltr; font-variant-numeric:tabular-nums; white-space:nowrap }
-@media (max-width:520px) {
-  .hero { gap:12px }
-  .tile { width:70px; height:70px; font-size:36px; border-radius:20px }
-  #h-name { font-size:23px }
-  #h-time { font-size:32px }
-  .stats { gap:6px }
-  .stat { padding:8px }
-  .stat b { font-size:17px }
-  .stat span { font-size:11px }
-}
+:root{--bg:#f3f6f4;--card:#fff;--ink:#18241f;--muted:#66756d;--line:#e3eae5;--green:#2f7d62;--soft:#e4f0e9;--red:#c0392b;--redsoft:#fdecea;
+--c-WALK:#2f7d62;--c-JUMP:#d17b45;--c-IDLE:#9a9a9a;--c-SIT:#7fb89f;--c-STAND:#d9a43b}
+@media (prefers-color-scheme:dark){:root{--bg:#111815;--card:#1a231f;--ink:#e8efea;--muted:#92a39a;--line:#28342e;--green:#5fbf9a;--soft:#22322b;--red:#e5655a;--redsoft:#3a1f1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:22px}.top p{margin:0;color:var(--muted);font-size:14px}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;min-width:160px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.pill.on{color:var(--green)}.pill.on i{background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pill.on i{animation:none}}
+#fall{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--redsoft);border:1px solid var(--red);color:var(--red);border-radius:16px;padding:14px 18px;margin-bottom:16px}
+#fall[hidden]{display:none}
+#fall b{display:block;font-size:18px}#fall span{font-size:14px}
+#fall button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+#fall button:disabled{opacity:.6;cursor:wait}
+.notice{display:none;margin-bottom:14px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px;background:var(--card)}
+.notice.show{display:block}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px){.grid{grid-template-columns:1.45fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--muted)}
+.hero{display:flex;align-items:center;gap:20px}
+.tile{width:92px;height:92px;border-radius:26px;display:grid;place-items:center;font-size:46px;background:var(--soft);flex:none}
+#h-name{font-size:30px;font-weight:700;line-height:1.2}
+#h-time{font-size:42px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.3}
+#h-sub{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--bg);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:20px}.stat span{font-size:12.5px;color:var(--muted)}
+.tabs{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px;margin-bottom:14px}
+.tabs button{border:0;background:none;color:var(--muted);font:inherit;padding:5px 16px;border-radius:8px;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);font-weight:700}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--bg);gap:2px}
+.bar div{min-width:0}
+.legend{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.legend li{display:flex;align-items:center;gap:8px;font-size:14px}
+.legend em{width:10px;height:10px;border-radius:3px;flex:none}
+.legend .v{margin-inline-start:auto;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border:0}
+.tl .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--soft);flex:none}
+.tl .fall .ic{background:var(--redsoft)}.tl .fall b{color:var(--red)}
+.tl small{display:block;color:var(--muted);font-size:13px}
+.tl .t{margin-inline-start:auto;color:var(--muted);font-size:14px;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.hero{gap:12px}.tile{width:70px;height:70px;font-size:36px;border-radius:20px}#h-name{font-size:23px}#h-time{font-size:32px}.stats{gap:6px}.stat{padding:8px}.stat b{font-size:17px}.stat span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -96,9 +72,9 @@ select { padding:9px 12px; border:1px solid var(--line); border-radius:10px; bac
 
   <div id="notice" class="notice"></div>
 
-  <div id="fall" hidden>
+  <div id="fall" hidden role="alert">
     <div><b>تم رصد سقوط</b><span id="fall-sub"></span></div>
-    <button id="fall-x" type="button">إخفاء</button>
+    <button id="fall-x" type="button">إغلاق الحدث</button>
   </div>
 
   <div class="grid">
@@ -115,13 +91,11 @@ select { padding:9px 12px; border:1px solid var(--line); border-radius:10px; bac
           <div class="stat"><b id="s-last">--:--</b><span>آخر تحديث</span></div>
         </div>
       </section>
-
       <section class="card" style="margin-top:16px">
         <h2>سجل الأحداث</h2>
         <ul class="tl" id="tl"></ul>
       </section>
     </div>
-
     <aside>
       <section class="card">
         <h2>توزيع النشاط</h2>
@@ -142,85 +116,69 @@ select { padding:9px 12px; border:1px solid var(--line); border-radius:10px; bac
 
 // لازم المفاتيح هنا تطابق activity_type في الـ Backend.
 const ACTIVITY_LABELS = {
-  SIT: ["جلوس", "🪑"],
-  WALK: ["مشي", "🚶"],
-  STAND: ["وقوف", "🧍"],
-  IDLE: ["خمول", "⏸"],
-  JUMP: ["قفز", "🤸"]
+  SIT: ["جلوس", "🪑"], WALK: ["مشي", "🚶"], STAND: ["وقوف", "🧍"], IDLE: ["خمول", "⏸"], JUMP: ["قفز", "🤸"]
 };
-
 const ACTIVITY_ORDER = ["WALK", "JUMP", "IDLE", "SIT", "STAND"];
 const $ = id => document.getElementById(id);
 
-let elderlyId = null;
-let currentActivity = null;
-let serverOffset = 0;
-let activities = [];
-let alerts = [];
-let liveFalls = [];
-let range = "today";
-let hideBanner = false;
-let socket = null;
-let loading = false;
+let elderlyId = null, currentActivity = null, serverOffset = 0;
+let activities = [], alerts = [], incidents = [];
+let openIncident = null;      // الحادثة المفتوحة (لو موجودة)
+let incidentsOk = true;       // false لو مسار الحوادث مش موجود
+let range = "today", socket = null;
+let loading = false, reloadQueued = false;
 
 const now = () => Date.now() + serverOffset;
-
-function parseDate(value) {
-  const n = new Date(value).getTime();
-  return Number.isFinite(n) ? n : null;
-}
-
-function timeLabel(value) {
-  const n = value instanceof Date ? value.getTime() : parseDate(value);
-  if (n === null) return "--:--";
-  return new Date(n).toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"});
-}
-
+const parseDate = v => { const n = new Date(v).getTime(); return Number.isFinite(n) ? n : null; };
+const timeLabel = v => {
+  const n = v instanceof Date ? v.getTime() : (typeof v === "number" ? v : parseDate(v));
+  return n === null ? "--:--" : new Date(n).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+};
 function durationLabel(ms) {
-  const minutes = Math.max(0, Math.round(ms / 60000));
-  const hours = Math.floor(minutes / 60);
-  return hours ? `${hours}س ${minutes % 60}د` : `${minutes}د`;
+  const m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60);
+  return h ? `${h}س ${m % 60}د` : `${m}د`;
 }
-
 function fullDuration(ms) {
-  let seconds = Math.max(0, Math.floor(ms / 1000));
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  seconds %= 60;
-  return [hours, minutes, seconds].map(n => String(n).padStart(2, "0")).join(":");
+  let s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); s %= 60;
+  return [h, m, s].map(n => String(n).padStart(2, "0")).join(":");
 }
+function midnight() { const d = new Date(now()); d.setHours(0, 0, 0, 0); return d.getTime(); }
+const getFallTime = a => parseDate(a?.fallEvent?.detectedAt || a?.createdAt);
+function setNotice(msg) { $("notice").textContent = msg || ""; $("notice").classList.toggle("show", Boolean(msg)); }
 
-function localMidnightTimestamp() {
-  const date = new Date(now());
-  date.setHours(0, 0, 0, 0);
-  return date.getTime();
-}
-
-function getFallTime(alert) {
-  return parseDate(alert?.fallEvent?.detectedAt || alert?.detectedAt || alert?.createdAt);
-}
-
-function setNotice(message) {
-  $("notice").textContent = message || "";
-  $("notice").classList.toggle("show", Boolean(message));
-}
-
-async function api(url) {
+async function api(url, options) {
   try {
-    const response = await fetch(url, { headers: { "Accept": "application/json" } });
-    const json = await response.json().catch(() => ({}));
-    return { ok: response.ok, status: response.status, json };
-  } catch (error) {
-    console.error("API request failed:", url, error);
+    const r = await fetch(url, { headers: { Accept: "application/json" }, ...options });
+    const json = await r.json().catch(() => ({}));
+    return { ok: r.ok, status: r.status, json };
+  } catch (e) {
+    console.error("API request failed:", url, e);
     return { ok: false, status: 0, json: {} };
   }
 }
 
-function tick() {
-  const startedAt = currentActivity ? parseDate(currentActivity.startedAt) : null;
-  $("h-time").textContent = startedAt === null ? "--:--:--" : fullDuration(now() - startedAt);
+/* ---------- الإنذار الصوتي: يشتغل طول ما فيه حادثة مفتوحة ---------- */
+let actx = null, alarmTimer = null;
+document.addEventListener("click", () => {
+  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  actx.resume();
+});
+function beep() {
+  if (!actx || actx.state !== "running") return;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = "square"; o.frequency.value = 880; g.gain.value = 0.2;
+  o.connect(g); g.connect(actx.destination);
+  o.start(); o.stop(actx.currentTime + 0.35);
 }
+function startAlarm() { if (alarmTimer) return; beep(); alarmTimer = setInterval(beep, 900); }
+function stopAlarm() { clearInterval(alarmTimer); alarmTimer = null; }
 
+/* ---------- العرض ---------- */
+function tick() {
+  const s = currentActivity ? parseDate(currentActivity.startedAt) : null;
+  $("h-time").textContent = s === null ? "--:--:--" : fullDuration(now() - s);
+}
 function renderHero() {
   const type = currentActivity?.type;
   const info = type ? (ACTIVITY_LABELS[type] || [type, "•"]) : ["لا يوجد نشاط حالي", "⏸"];
@@ -229,283 +187,179 @@ function renderHero() {
   $("h-sub").textContent = currentActivity ? "منذ " + timeLabel(currentActivity.startedAt) : "بانتظار رسالة من الجهاز";
   tick();
 }
-
-function allFalls() {
-  const byTime = new Map();
-
-  alerts.forEach(alert => {
-    const timestamp = getFallTime(alert);
-    if (timestamp !== null) byTime.set(timestamp, alert);
-  });
-
-  liveFalls.forEach(fall => {
-    const timestamp = getFallTime(fall);
-    if (timestamp !== null && !byTime.has(timestamp)) byTime.set(timestamp, fall);
-  });
-
-  return [...byTime.values()];
-}
-
 function renderBanner() {
-  const activeAlert = alerts.find(alert => alert.status === "ACTIVE");
-  const latestLiveFall = liveFalls[liveFalls.length - 1];
-  const visibleFall = activeAlert || latestLiveFall;
-
-  if (visibleFall && !hideBanner) {
-    const timestamp = getFallTime(visibleFall);
-    const statusText = visibleFall.status === "ACKNOWLEDGED"
-      ? "تم تأكيد الاستلام"
-      : "بانتظار تأكيد الاستلام";
-    $("fall-sub").textContent = `الوقت ${timeLabel(timestamp)} · ${statusText}`;
+  if (openIncident) {
+    $("fall-sub").textContent = `الوقت ${timeLabel(openIncident.startedAt)} · الحادثة مفتوحة حتى يتم إغلاقها`;
+    $("fall-x").textContent = incidentsOk ? "إغلاق الحدث" : "إخفاء";
     $("fall").hidden = false;
+    startAlarm();
   } else {
     $("fall").hidden = true;
+    stopAlarm();
   }
 }
-
+function incidentStatusOf(alert) {
+  const fid = String(alert?.fallEvent?._id || "");
+  const inc = incidents.find(i => String(i.fallEvent) === fid);
+  if (!inc) return alert.status === "ACKNOWLEDGED" ? "تم الاستلام" : "سقوط مسجّل";
+  return inc.status === "OPEN" ? "الحادثة مفتوحة" : "تم إغلاق الحادثة";
+}
 function renderTimeline() {
-  const events = activities.map(activity => ({
-    timestamp: parseDate(activity.startedAt),
-    activity
-  })).filter(event => event.timestamp !== null);
-
-  allFalls().forEach(fall => {
-    const timestamp = getFallTime(fall);
-    if (timestamp !== null) events.push({ timestamp, fall });
-  });
-
+  const events = activities.map(a => ({ timestamp: parseDate(a.startedAt), activity: a })).filter(e => e.timestamp !== null);
+  alerts.forEach(f => { const t = getFallTime(f); if (t !== null) events.push({ timestamp: t, fall: f }); });
   events.sort((a, b) => b.timestamp - a.timestamp);
 
-  $("tl").innerHTML = events.slice(0, 30).map(event => {
-    if (event.fall) {
-      const acknowledged = event.fall.status === "ACKNOWLEDGED";
-      return `<li class="fall">
-        <span class="ic">🚨</span>
-        <div><b>سقوط</b><small>${acknowledged ? "تم الاستلام" : "بانتظار الاستلام"}</small></div>
-        <span class="t">${timeLabel(event.timestamp)}</span>
-      </li>`;
+  $("tl").innerHTML = events.slice(0, 30).map(e => {
+    if (e.fall) {
+      return `<li class="fall"><span class="ic">🚨</span>
+        <div><b>سقوط</b><small>${incidentStatusOf(e.fall)}</small></div>
+        <span class="t">${timeLabel(e.timestamp)}</span></li>`;
     }
-
-    const activity = event.activity;
-    const info = ACTIVITY_LABELS[activity.type] || [activity.type || "نشاط غير معروف", "•"];
-    const startedAt = parseDate(activity.startedAt);
-    const endedAt = parseDate(activity.endedAt);
-    const description = endedAt !== null && startedAt !== null
-      ? "استمر " + durationLabel(endedAt - startedAt)
-      : "مستمر الآن";
-
-    return `<li>
-      <span class="ic">${info[1]}</span>
-      <div><b>${info[0]}</b><small>${description}</small></div>
-      <span class="t">${timeLabel(event.timestamp)}</span>
-    </li>`;
+    const a = e.activity, info = ACTIVITY_LABELS[a.type] || [a.type || "نشاط غير معروف", "•"];
+    const s = parseDate(a.startedAt), en = parseDate(a.endedAt);
+    const desc = en !== null && s !== null ? "استمر " + durationLabel(en - s) : "مستمر الآن";
+    return `<li><span class="ic">${info[1]}</span>
+      <div><b>${info[0]}</b><small>${desc}</small></div>
+      <span class="t">${timeLabel(e.timestamp)}</span></li>`;
   }).join("") || '<li class="empty">لا توجد أحداث بعد</li>';
 }
-
 function renderStats() {
-  const midnight = localMidnightTimestamp();
-  const yesterday = range === "yday";
-  const start = yesterday ? midnight - 86400000 : midnight;
-  const end = yesterday ? midnight : now();
+  const mid = midnight(), y = range === "yday";
+  const start = y ? mid - 86400000 : mid, end = y ? mid : now();
+  const totals = Object.fromEntries(ACTIVITY_ORDER.map(t => [t, 0]));
 
-  const totals = Object.fromEntries(ACTIVITY_ORDER.map(type => [type, 0]));
-
-  activities.forEach(activity => {
-    const started = parseDate(activity.startedAt);
-    if (started === null) return;
-    const ended = activity.endedAt ? parseDate(activity.endedAt) : now();
-    if (ended === null) return;
-
-    const overlapStart = Math.max(started, start);
-    const overlapEnd = Math.min(ended, end);
-    if (overlapEnd > overlapStart && Object.hasOwn(totals, activity.type)) {
-      totals[activity.type] += overlapEnd - overlapStart;
-    }
+  activities.forEach(a => {
+    const s = parseDate(a.startedAt); if (s === null) return;
+    const e = a.endedAt ? parseDate(a.endedAt) : now(); if (e === null) return;
+    const from = Math.max(s, start), to = Math.min(e, end);
+    if (to > from && Object.hasOwn(totals, a.type)) totals[a.type] += to - from;
   });
 
-  const totalDuration = Object.values(totals).reduce((sum, value) => sum + value, 0);
-  $("bar").innerHTML = totalDuration
-    ? ACTIVITY_ORDER.filter(type => totals[type] > 0)
-        .map(type => `<div style="flex:${totals[type]};background:var(--c-${type})"></div>`).join("")
-    : "";
-
-  $("legend").innerHTML = totalDuration
-    ? ACTIVITY_ORDER.filter(type => totals[type] > 0).map(type => {
-        const percentage = Math.round(totals[type] / totalDuration * 100);
-        return `<li><em style="background:var(--c-${type})"></em>${ACTIVITY_LABELS[type][0]}
-          <span class="v">${percentage}% · ${durationLabel(totals[type])}</span></li>`;
-      }).join("")
+  const total = Object.values(totals).reduce((a, b) => a + b, 0);
+  const used = ACTIVITY_ORDER.filter(t => totals[t] > 0);
+  $("bar").innerHTML = total ? used.map(t => `<div style="flex:${totals[t]};background:var(--c-${t})"></div>`).join("") : "";
+  $("legend").innerHTML = total
+    ? used.map(t => `<li><em style="background:var(--c-${t})"></em>${ACTIVITY_LABELS[t][0]}
+        <span class="v">${Math.round(totals[t] / total * 100)}% · ${durationLabel(totals[t])}</span></li>`).join("")
     : '<li class="empty">لا توجد بيانات لهذه الفترة</li>';
 
-  $("s-changes").textContent = activities.filter(activity => {
-    const started = parseDate(activity.startedAt);
-    return started !== null && started >= midnight;
-  }).length;
+  $("s-changes").textContent = activities.filter(a => { const s = parseDate(a.startedAt); return s !== null && s >= mid; }).length;
+  $("s-falls").textContent = alerts.filter(f => { const t = getFallTime(f); return t !== null && t >= mid; }).length;
 
-  $("s-falls").textContent = allFalls().filter(fall => {
-    const timestamp = getFallTime(fall);
-    return timestamp !== null && timestamp >= midnight;
-  }).length;
-
-  const latestActivity = activities.reduce((latest, activity) => {
-    const timestamp = parseDate(activity.startedAt);
-    return timestamp !== null && (latest === null || timestamp > latest) ? timestamp : latest;
-  }, null);
-  const latestFall = allFalls().reduce((latest, fall) => {
-    const timestamp = getFallTime(fall);
-    return timestamp !== null && (latest === null || timestamp > latest) ? timestamp : latest;
-  }, null);
-  const lastUpdate = [latestActivity, latestFall].filter(value => value !== null)
-    .reduce((latest, value) => Math.max(latest, value), null);
-
-  $("s-last").textContent = lastUpdate === null ? "--:--" : timeLabel(lastUpdate);
+  const times = [...activities.map(a => parseDate(a.startedAt)), ...alerts.map(getFallTime)].filter(v => v !== null);
+  $("s-last").textContent = times.length ? timeLabel(Math.max(...times)) : "--:--";
 }
+function renderAll() { renderHero(); renderBanner(); renderTimeline(); renderStats(); }
 
-function renderAll() {
-  renderHero();
-  renderBanner();
-  renderTimeline();
-  renderStats();
-}
-
+/* ---------- التحميل (مع طابور: لو جت رسالة أثناء التحميل نعيد بعده) ---------- */
 async function loadDashboard() {
-  if (!elderlyId || loading) return;
+  if (!elderlyId) return;
+  if (loading) { reloadQueued = true; return; }
   loading = true;
-
+  const base = `/api/elderly/${encodeURIComponent(elderlyId)}`;
   try {
-    const currentResponse = await api(`/api/elderly/${encodeURIComponent(elderlyId)}/current-activity`);
-    const currentData = currentResponse.json?.data || {};
-    if (currentResponse.ok) {
-      currentActivity = currentData.current || null;
-      if (currentData.serverTime) {
-        const serverTime = parseDate(currentData.serverTime);
-        if (serverTime !== null) serverOffset = serverTime - Date.now();
-      }
-    } else {
-      console.error("Current activity endpoint failed:", currentResponse);
+    const cur = await api(`${base}/current-activity`);
+    if (cur.ok) {
+      const d = cur.json?.data || {};
+      currentActivity = d.current || null;
+      const st = d.serverTime ? parseDate(d.serverTime) : null;
+      if (st !== null) serverOffset = st - Date.now();
     }
 
-    const historyResponse = await api(`/api/elderly/${encodeURIComponent(elderlyId)}/activities?limit=100`);
-    if (historyResponse.ok) {
-      activities = historyResponse.json?.data?.activities || [];
-    } else {
-      activities = [];
-      console.error("Activities endpoint failed:", historyResponse);
-    }
+    const hist = await api(`${base}/activities?limit=100`);
+    activities = hist.ok ? (hist.json?.data?.activities || []) : [];
 
-    const alertsResponse = await api(`/api/elderly/${encodeURIComponent(elderlyId)}/alerts`);
-    if (alertsResponse.ok) {
-      alerts = alertsResponse.json?.data?.alerts || [];
+    const al = await api(`${base}/alerts`);
+    alerts = al.ok ? (al.json?.data?.alerts || []) : [];
+
+    const inc = await api(`${base}/incidents`);
+    if (inc.ok) {
+      incidentsOk = true;
+      incidents = inc.json?.data?.incidents || [];
+      openIncident = incidents.find(i => i.status === "OPEN") || null;
       setNotice("");
     } else {
-      // الـ route ده غير موجود في الـ Backend المرسل حاليًا؛ الأحداث اللحظية تظل ظاهرة
-      // في الواجهة الحالية، لكن سجل التنبيهات القديم يحتاج إضافة GET /:id/alerts.
-      alerts = [];
-      if (alertsResponse.status === 404) {
-        setNotice("تنبيه: مسار جلب التنبيهات غير مضاف في الباك إند حاليًا. السقوط الجديد سيظهر لحظيًا، لكن سجل السقوط السابق لن يُحمّل بعد تحديث الصفحة.");
-      } else {
-        setNotice("تعذر تحميل سجل التنبيهات من الخادم.");
-      }
+      incidentsOk = false;
+      incidents = [];
+      openIncident = null;
+      setNotice("مسار الحوادث (GET /api/elderly/:id/incidents) غير متاح في الباك إند.");
     }
-
     renderAll();
   } finally {
     loading = false;
+    if (reloadQueued) { reloadQueued = false; loadDashboard(); }
   }
 }
 
-function setConnectionState(connected) {
-  $("live").className = connected ? "pill on" : "pill";
-  $("live-t").textContent = connected ? "مباشر" : "غير متصل";
+/* ---------- إغلاق الحدث ---------- */
+$("fall-x").addEventListener("click", async () => {
+  if (!incidentsOk || !openIncident) { openIncident = null; renderBanner(); return; }
+  const btn = $("fall-x");
+  btn.disabled = true;
+  const r = await api(`/api/incidents/${encodeURIComponent(openIncident._id)}/close`, { method: "PATCH" });
+  btn.disabled = false;
+  // 409 = اتقفلت قبل كده، نعتبرها مقفولة
+  if (r.ok || r.status === 409) {
+    openIncident = null;
+    renderBanner();
+    loadDashboard();
+  } else {
+    setNotice("تعذّر إغلاق الحدث. حاول مرة أخرى.");
+  }
+});
+
+/* ---------- Socket.IO ---------- */
+function setConnectionState(on) {
+  $("live").className = on ? "pill on" : "pill";
+  $("live-t").textContent = on ? "مباشر" : "غير متصل";
 }
+const mine = d => elderlyId && String(d?.elderlyId) === String(elderlyId);
 
 function connectSocketIO() {
   if (socket) return;
+  socket = io({ reconnection: true, reconnectionDelay: 1000, reconnectionDelayMax: 5000, reconnectionAttempts: Infinity });
 
-  socket = io({
-    // Same origin as the dashboard; Socket.IO chooses polling and upgrades to WebSocket.
-    reconnection: true,
-    reconnectionDelay: 1000,
-    reconnectionDelayMax: 5000,
-    reconnectionAttempts: Infinity
-  });
-
-  socket.on("connect", () => {
-    setConnectionState(true);
-  });
-
-  socket.on("disconnect", reason => {
-    setConnectionState(false);
-    if (reason !== "io client disconnect") {
-      console.warn("Socket.IO disconnected:", reason);
-    }
-  });
-
-  socket.on("connect_error", error => {
-    setConnectionState(false);
-    console.error("Socket.IO connection error:", error);
-  });
+  socket.on("connect", () => { setConnectionState(true); loadDashboard(); });
+  socket.on("disconnect", () => setConnectionState(false));
+  socket.on("connect_error", e => { setConnectionState(false); console.error("Socket.IO error:", e); });
 
   socket.on("FALL_DETECTED", data => {
-    if (!elderlyId || String(data?.elderlyId) !== String(elderlyId)) return;
-
-    const detectedAt = data.detectedAt || new Date().toISOString();
-    liveFalls.push({
-      status: "ACTIVE",
-      createdAt: detectedAt,
-      detectedAt,
-      fallEvent: { detectedAt },
-      _live: true
-    });
-    hideBanner = false;
+    if (!mine(data)) return;
+    openIncident = { _id: data.incidentId, startedAt: data.detectedAt || new Date().toISOString(), status: "OPEN" };
     renderBanner();
-    renderTimeline();
-    renderStats();
     loadDashboard();
   });
-
-  socket.on("ACTIVITY_UPDATED", data => {
-    if (!elderlyId || String(data?.elderlyId) !== String(elderlyId)) return;
+  socket.on("INCIDENT_CLOSED", data => {
+    if (!mine(data)) return;
+    openIncident = null;
+    renderBanner();
     loadDashboard();
   });
+  socket.on("ACTIVITY_UPDATED", data => { if (mine(data)) loadDashboard(); });
 }
+
+/* ---------- البداية ---------- */
 function populateElderly(list) {
-  const select = $("who");
-  select.replaceChildren();
-
-  list.forEach(elderly => {
-    const option = document.createElement("option");
-    option.value = elderly._id;
-    option.textContent = elderly.name || "بدون اسم";
-    select.appendChild(option);
+  const sel = $("who");
+  sel.replaceChildren();
+  list.forEach(e => {
+    const o = document.createElement("option");
+    o.value = e._id; o.textContent = e.name || "بدون اسم";
+    sel.appendChild(o);
   });
-
   elderlyId = list.length ? String(list[0]._id) : null;
-  if (elderlyId) select.value = elderlyId;
+  if (elderlyId) sel.value = elderlyId;
 }
 
-document.querySelectorAll(".tabs button").forEach(button => {
-  button.addEventListener("click", () => {
-    range = button.dataset.r;
-    document.querySelectorAll(".tabs button").forEach(tab => {
-      tab.classList.toggle("on", tab === button);
-    });
-    renderStats();
-  });
-});
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  range = b.dataset.r;
+  document.querySelectorAll(".tabs button").forEach(t => t.classList.toggle("on", t === b));
+  renderStats();
+}));
 
-$("fall-x").addEventListener("click", () => {
-  hideBanner = true;
-  $("fall").hidden = true;
-});
-
-$("who").addEventListener("change", event => {
-  elderlyId = event.target.value || null;
-  hideBanner = false;
-  liveFalls = [];
-  alerts = [];
-  activities = [];
-  currentActivity = null;
+$("who").addEventListener("change", e => {
+  elderlyId = e.target.value || null;
+  alerts = []; activities = []; incidents = []; openIncident = null; currentActivity = null;
   renderAll();
   loadDashboard();
 });
@@ -514,17 +368,15 @@ setInterval(tick, 1000);
 setInterval(renderStats, 30000);
 
 (async function init() {
-  const response = await api("/api/elderly");
-  const list = response.json?.data?.elderly || [];
-
-  if (!response.ok || !Array.isArray(list) || list.length === 0) {
+  const r = await api("/api/elderly");
+  const list = r.json?.data?.elderly || [];
+  if (!r.ok || !Array.isArray(list) || !list.length) {
     $("who").innerHTML = '<option value="">لا يوجد مسنون أو تعذر تحميل القائمة</option>';
     setNotice("تعذر تحميل قائمة المسنين. راجع GET /api/elderly.");
     renderAll();
     connectSocketIO();
     return;
   }
-
   populateElderly(list);
   await loadDashboard();
   connectSocketIO();
@@ -532,4 +384,3 @@ setInterval(renderStats, 30000);
 </script>
 </body>
 </html>
-
