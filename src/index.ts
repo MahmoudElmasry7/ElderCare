@@ -11,17 +11,21 @@ import authRoutes from "./routes/auth_routes.js";
 import elderlyRoutes from "./routes/elderly_routes.js";
 import deviceRoutes from "./routes/device_routes.js";
 import deviceActivityRoutes from "./routes/device_activity_routes.js";
+import incidentRoutes from "./routes/incident_routes.js";
 import { initSocketIO } from "./services/realtime_service.js";
+import cors from "cors";
 
 const app = express();
 const port: number | string = process.env.PORT || 3000;
 
+app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
 app.use("/api/auth", authRoutes);
 app.use("/api/elderly", elderlyRoutes);
 app.use("/api/device", deviceRoutes);
 app.use("/api/device-activity", deviceActivityRoutes);
+app.use("/api/incidents", incidentRoutes);
 
 app.use((req: Request, res: Response) => {
   res.status(404).json({ status: httpStatus.ERROR, message: "this resource is not found" });

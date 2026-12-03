@@ -2,6 +2,7 @@ import { Router } from "express";
 import * as elderlyController from "../controllers/elderly_controller.js";
 import * as activityController from "../controllers/activity_controller.js";
 import * as alertController from "../controllers/alert_controller.js";
+import * as incidentController from "../controllers/incident_controller.js";
 const router = Router();
 
 router
@@ -23,4 +24,5 @@ router.get("/:id/activities", activityController.getActivities);
 
 
 router.get("/:id/alerts", alertController.getAlerts);
+router.get("/:id/incidents", incidentController.getElderlyIncidents);
 export default router;

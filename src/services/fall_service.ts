@@ -52,6 +52,7 @@ export const registerFall = async (
   broadcast("FALL_DETECTED", {
     elderlyId: String(elderlyId),
     detectedAt: fallEvent.detectedAt,
+    incidentId: String(incident._id),
   });
 
   return { duplicate: false, fallEvent, alert, incident };
